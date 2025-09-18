@@ -1,5 +1,6 @@
 import { capitalize } from "./index.js";
-describe("Capitalize function", () => {
+
+describe("capitalize function", () => {
   it("Capitalize function should be defined", () => {
     expect(capitalize).toBeDefined();
   });

@@ -5,4 +5,8 @@ function capitalize(stringInput) {
   return firstCharacterOfString + stringWithoutFirstCharacter;
 }
 
-export { capitalize };
+function reverseString(stringInput) {
+  return stringInput.split("").reverse().join("");
+}
+
+export { capitalize, reverseString };
