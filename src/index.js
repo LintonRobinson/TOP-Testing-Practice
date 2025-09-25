@@ -9,4 +9,60 @@ function reverseString(stringInput) {
   return stringInput.split("").reverse().join("");
 }
 
-export { capitalize, reverseString };
+const calculator = {
+  addition(numOne, numTwo) {
+    return numOne + numTwo;
+  },
+  subtraction(numOne, numTwo) {
+    return numOne - numTwo;
+  },
+  multiplication(numOne, numTwo) {
+    return numOne * numTwo;
+  },
+  division(numOne, numTwo) {
+    return numOne / numTwo;
+  },
+};
+
+function caesarCipher(stringInput, shiftFactor) {
+  const alphabetArray = "abcdefghijklmnopqrstuvwxyz".split("");
+  const inputArray = stringInput.split("");
+  const encryptedInputArray = [];
+
+  if (shiftFactor >= 26) shiftFactor = shiftFactor % 26;
+  //
+  inputArray.forEach((inputCharacter) => {
+    let alphabeticCharacterFound = false;
+    alphabetArray.forEach((alphabetCharacter, index) => {
+      if (inputCharacter === inputCharacter.toLowerCase()) {
+        if (alphabetCharacter === inputCharacter) {
+          alphabeticCharacterFound = true;
+          index + shiftFactor < 25
+            ? encryptedInputArray.push(alphabetArray[index + shiftFactor])
+            : encryptedInputArray.push(
+                alphabetArray[(index + shiftFactor) % 26],
+              );
+        }
+      } else if (inputCharacter === inputCharacter.toUpperCase()) {
+        alphabeticCharacterFound = true;
+        alphabetCharacter = alphabetCharacter.toUpperCase();
+        if (alphabetCharacter === inputCharacter) {
+          index + shiftFactor < 25
+            ? encryptedInputArray.push(
+                alphabetArray[index + shiftFactor].toUpperCase(),
+              )
+            : encryptedInputArray.push(
+                alphabetArray[(index + shiftFactor) % 26].toUpperCase(),
+              );
+        }
+      }
+      if (index === 25 && !alphabeticCharacterFound)
+        encryptedInputArray.push(inputCharacter);
+    });
+  });
+  return encryptedInputArray.join("");
+}
+
+caesarCipher("abc", 5);
+
+export { capitalize, reverseString, calculator, caesarCipher };

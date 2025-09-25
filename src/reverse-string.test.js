@@ -1,6 +1,6 @@
 import { reverseString } from "./index.js";
 
-describe("ReverseString function", () => {
+describe("reverseString function", () => {
   it("reverseString function should be defined", () => {
     expect(reverseString).toBeDefined();
   });
