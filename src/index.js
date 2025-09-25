@@ -63,6 +63,20 @@ function caesarCipher(stringInput, shiftFactor) {
   return encryptedInputArray.join("");
 }
 
+function analyzeArray(arrayOfNumbers) {
+  const analyzedArray = {
+    average:
+      arrayOfNumbers.reduce(
+        (accumulator, currentValue) => accumulator + currentValue,
+        0,
+      ) / arrayOfNumbers.length,
+    min: Math.min(...arrayOfNumbers),
+    max: Math.max(...arrayOfNumbers),
+    length: arrayOfNumbers.length,
+  };
+  return analyzedArray;
+}
+
 caesarCipher("abc", 5);
 
-export { capitalize, reverseString, calculator, caesarCipher };
+export { capitalize, reverseString, calculator, caesarCipher, analyzeArray };
